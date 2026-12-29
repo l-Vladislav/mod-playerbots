@@ -10,13 +10,14 @@
 #include "ItemCountValue.h"
 #include "ItemVisitors.h"
 #include "PlayerbotAI.h"
+#include "TradeData.h"
 
 bool TradeAction::Execute(Event event)
 {
     std::string const text = event.getParam();
 
     // If text starts with any excluded prefix, don't process it further.
-    for (auto const& prefix : sPlayerbotAIConfig.tradeActionExcludedPrefixes)
+    for (auto const& prefix : sPlayerbotAIConfig.TradeActionExcludedPrefixes)
     {
         if (text.find(prefix) == 0)
             return false;
@@ -42,6 +43,9 @@ bool TradeAction::Execute(Event event)
             WorldPacket packet(CMSG_INITIATE_TRADE);
             packet << player->GetGUID();
             bot->GetSession()->HandleInitiateTradeOpcode(packet);
+            // The core makes trade data only when the initiate is successful.
+            if (bot->GetTradeData())
+                _pendingText = text;
             return true;
         }
         else if (player->GetTrader() != bot)
@@ -75,6 +79,23 @@ bool TradeAction::Execute(Event event)
     }
 
     return true;
+}
+
+bool TradeAction::PlacePendingItems()
+{
+    if (_pendingText.empty())
+        return false;
+
+    std::string const text = _pendingText;
+    _pendingText.clear();
+
+    // The core deletes the trade data before the bot gets the cancel status.
+    // Thus an old offer can stay here. Put it only into a trade that this bot started.
+    TradeData const* tradeData = bot->GetTradeData();
+    if (!tradeData || !tradeData->IsInitiator())
+        return false;
+
+    return Execute(Event("trade", text));
 }
 
 bool TradeAction::TradeItem(Item const* item, int8 slot)

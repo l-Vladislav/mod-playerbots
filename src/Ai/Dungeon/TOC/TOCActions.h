@@ -7,34 +7,22 @@
 #ifndef PLAYERBOTS_TOCACTIONS_H
 #define PLAYERBOTS_TOCACTIONS_H
 
-#include "Action.h"
 #include "AttackAction.h"
-#include "EquipAction.h"
-#include "Event.h"
-#include "ItemCountValue.h"
-#include "ItemUsageValue.h"
-#include "LastMovementValue.h"
 #include "MovementActions.h"
 #include "ObjectGuid.h"
-#include "PlayerbotAI.h"
-#include "PlayerbotAIConfig.h"
-#include "Playerbots.h"
-#include "ScriptedCreature.h"
-#include "SharedDefines.h"
-#include "StatsWeightCalculator.h"
-#include "TOCTriggers.h"
+#include "Position.h"
 
 class ToCLanceAction : public AttackAction
 {
 public:
-    ToCLanceAction(PlayerbotAI* ai) : AttackAction(ai, "toc lance") {}
+    ToCLanceAction(PlayerbotAI* botAI) : AttackAction(botAI, "toc lance") {}
     bool Execute(Event event) override;
 };
 
 class ToCUELanceAction : public AttackAction
 {
 public:
-    ToCUELanceAction(PlayerbotAI* ai) : AttackAction(ai, "toc ue lance") {}
+    ToCUELanceAction(PlayerbotAI* botAI) : AttackAction(botAI, "toc ue lance") {}
     bool Execute(Event event) override;
 };
 
@@ -94,7 +82,7 @@ public:
         : MovementAction(botAI, name) {}
     bool Execute(Event event) override;
     bool EnterVehicle(Unit* vehicleBase, bool moveIfFar);
-    static Unit* FindMount(PlayerbotAI* ai);
+    static Unit* FindMount(PlayerbotAI* botAI);
 };
 
 class ToCEadricAction : public MovementAction

@@ -11,18 +11,15 @@
 
 class BronjahmMultiplier : public Multiplier
 {
-    public:
-    BronjahmMultiplier(PlayerbotAI* ai) : Multiplier(ai, "bronjahm") {}
-
-    public:
-        float GetValue(Action* action) override;
+public:
+    BronjahmMultiplier(PlayerbotAI* botAI) : Multiplier(botAI, "bronjahm") {}
+    float GetValue(Action* action) override;
 };
 
 class AttackFragmentMultiplier : public Multiplier
 {
 public:
-    AttackFragmentMultiplier(PlayerbotAI* ai) : Multiplier(ai, "attack fragment") { }
-
+    AttackFragmentMultiplier(PlayerbotAI* botAI) : Multiplier(botAI, "attack fragment") { }
     float GetValue(Action* action) override;
 };
 

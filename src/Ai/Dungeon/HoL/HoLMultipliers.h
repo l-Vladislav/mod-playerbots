@@ -11,38 +11,30 @@
 
 class BjarngrimMultiplier : public Multiplier
 {
-    public:
-        BjarngrimMultiplier(PlayerbotAI* ai) : Multiplier(ai, "general bjarngrim") {}
-
-    public:
-        float GetValue(Action* action) override;
+public:
+    BjarngrimMultiplier(PlayerbotAI* botAI) : Multiplier(botAI, "general bjarngrim") {}
+    float GetValue(Action* action) override;
 };
 
 class VolkhanMultiplier : public Multiplier
 {
-    public:
-        VolkhanMultiplier(PlayerbotAI* ai) : Multiplier(ai, "volkhan") {}
-
-    public:
-        float GetValue(Action* action) override;
+public:
+    VolkhanMultiplier(PlayerbotAI* botAI) : Multiplier(botAI, "volkhan") {}
+    float GetValue(Action* action) override;
 };
 
 class IonarMultiplier : public Multiplier
 {
-    public:
-        IonarMultiplier(PlayerbotAI* ai) : Multiplier(ai, "ionar") {}
-
-    public:
-        float GetValue(Action* action) override;
+public:
+    IonarMultiplier(PlayerbotAI* botAI) : Multiplier(botAI, "ionar") {}
+    float GetValue(Action* action) override;
 };
 
 class LokenMultiplier : public Multiplier
 {
-    public:
-        LokenMultiplier(PlayerbotAI* ai) : Multiplier(ai, "loken") {}
-
-    public:
-        float GetValue(Action* action) override;
+public:
+    LokenMultiplier(PlayerbotAI* botAI) : Multiplier(botAI, "loken") {}
+    float GetValue(Action* action) override;
 };
 
 #endif

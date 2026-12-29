@@ -100,7 +100,8 @@ void DruidBoostStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
     if (tab == DRUID_TAB_BALANCE)
     {
         triggers.push_back(new TriggerNode("force of nature", { NextAction("force of nature", 29.0f) }));
-        triggers.push_back(new TriggerNode("new pet", { NextAction("set pet stance", 60.0f) }));
+        triggers.push_back(new TriggerNode("new pet", { NextAction("set pet stance", 60.0f),
+                                                        NextAction("toggle pet spell", 60.0f) }));
     }
 
     if (tab == DRUID_TAB_FERAL)
@@ -149,7 +150,7 @@ void DruidCcStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
 void DruidHealerDpsStrategy::InitTriggers(std::vector<TriggerNode*>& triggers)
 {
     triggers.push_back(
-        new TriggerNode("healer should attack",
+        new TriggerNode("healer should attack and not blanketing",
                         {
                             NextAction("cancel tree form", 5.4f),
                             NextAction("moonfire",         5.3f),

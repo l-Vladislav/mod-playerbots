@@ -7,23 +7,20 @@
 #ifndef PLAYERBOTS_HOSACTIONS_H
 #define PLAYERBOTS_HOSACTIONS_H
 
-#include "Action.h"
 #include "AttackAction.h"
-#include "HoSTriggers.h"
-#include "PlayerbotAI.h"
-#include "Playerbots.h"
+#include "MovementActions.h"
 
 class ShatterSpreadAction : public MovementAction
 {
 public:
-    ShatterSpreadAction(PlayerbotAI* ai) : MovementAction(ai, "shatter spread") {}
+    ShatterSpreadAction(PlayerbotAI* botAI) : MovementAction(botAI, "shatter spread") {}
     bool Execute(Event event) override;
 };
 
 class AvoidLightningRingAction : public MovementAction
 {
 public:
-    AvoidLightningRingAction(PlayerbotAI* ai) : MovementAction(ai, "avoid lightning ring") {}
+    AvoidLightningRingAction(PlayerbotAI* botAI) : MovementAction(botAI, "avoid lightning ring") {}
     bool Execute(Event event) override;
 };
 

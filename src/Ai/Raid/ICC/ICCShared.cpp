@@ -70,25 +70,25 @@ bool IccCastClassTaunt(Player* bot, PlayerbotAI* botAI, Unit* target)
     {
         case CLASS_PALADIN:
             if (threatReset)
-                bot->RemoveSpellCooldown(SPELL_TAUNT_PALADIN, true);
+                bot->GetSpellHistory()->ResetCooldown(SPELL_TAUNT_PALADIN, true);
             if (botAI->CastSpell("hand of reckoning", target))
                 return true;
             break;
         case CLASS_DEATH_KNIGHT:
             if (threatReset)
-                bot->RemoveSpellCooldown(SPELL_TAUNT_DK, true);
+                bot->GetSpellHistory()->ResetCooldown(SPELL_TAUNT_DK, true);
             if (botAI->CastSpell("dark command", target))
                 return true;
             break;
         case CLASS_DRUID:
             if (threatReset)
-                bot->RemoveSpellCooldown(SPELL_TAUNT_DRUID, true);
+                bot->GetSpellHistory()->ResetCooldown(SPELL_TAUNT_DRUID, true);
             if (botAI->CastSpell("growl", target))
                 return true;
             break;
         case CLASS_WARRIOR:
             if (threatReset)
-                bot->RemoveSpellCooldown(SPELL_TAUNT_WARRIOR, true);
+                bot->GetSpellHistory()->ResetCooldown(SPELL_TAUNT_WARRIOR, true);
             if (botAI->CastSpell("taunt", target))
                 return true;
             break;
@@ -149,7 +149,7 @@ void IccEnsureIconOn(Player* bot, PlayerbotAI* botAI, int8 icon, Unit* target)
         group->SetTargetIcon(icon, bot->GetGUID(), target->GetGUID());
 }
 
-void IccApplyHeroicBuffToMember(PlayerbotAI* botAI, Player* member, bool applyPainSupp, bool applyNoThreat)
+void IccApplyHeroicBuffToMember(Player* member, bool applyPainSupp, bool applyNoThreat)
 {
     uint32 const now = getMSTime();
     uint32& last = IcecrownHelpers::IccState(member->GetInstanceId()).lastBuffMs[member->GetGUID()];
@@ -166,7 +166,7 @@ void IccApplyHeroicBuffToMember(PlayerbotAI* botAI, Player* member, bool applyPa
     if (applyPainSupp && !member->HasAura(SPELL_PAIN_SUPPRESION))
         member->AddAura(SPELL_PAIN_SUPPRESION, member);
 
-    if (applyNoThreat && !botAI->IsTank(member) && !member->HasAura(SPELL_NO_THREAT))
+    if (applyNoThreat && !PlayerbotAI::IsTank(member) && !member->HasAura(SPELL_NO_THREAT))
         member->AddAura(SPELL_NO_THREAT, member);
 }
 
@@ -237,7 +237,7 @@ bool IccAnyBloodPrincePresent(PlayerbotAI* botAI)
            AI_VALUE2(Unit*, "find target", "prince keleseth");
 }
 
-std::optional<bool> IccValithriaShouldHealRaid(Player* bot, PlayerbotAI* botAI)
+std::optional<bool> IccValithriaShouldHealRaid(Player* bot)
 {
     Group* group = bot->GetGroup();
     if (!group)
@@ -253,7 +253,7 @@ std::optional<bool> IccValithriaShouldHealRaid(Player* bot, PlayerbotAI* botAI)
         if (!member || !member->IsAlive() || IsSelfBot(bot))
             continue;
 
-        if (botAI->IsHeal(member) && !IsSelfBot(bot))
+        if (PlayerbotAI::IsHeal(member) && !IsSelfBot(bot))
         {
             healerCount++;
             healerGuids.push_back(member->GetGUID());

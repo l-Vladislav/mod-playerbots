@@ -8,8 +8,6 @@
 #define PLAYERBOTS_TOCTRIGGERS_H
 
 #include "DungeonStrategyUtils.h"
-#include "GenericTriggers.h"
-#include "PlayerbotAIConfig.h"
 #include "Trigger.h"
 
 enum TocC_IDs
@@ -96,14 +94,14 @@ const std::vector<uint32> availableTargets = {
 class ToCLanceTrigger : public Trigger
 {
 public:
-    ToCLanceTrigger(PlayerbotAI* ai) : Trigger(ai, "toc lance", 500) {}
+    ToCLanceTrigger(PlayerbotAI* botAI) : Trigger(botAI, "toc lance", 500) {}
     bool IsActive() override;
 };
 
 class ToCUELanceTrigger : public Trigger
 {
 public:
-    ToCUELanceTrigger(PlayerbotAI* ai) : Trigger(ai, "toc ue lance", 500) {}
+    ToCUELanceTrigger(PlayerbotAI* botAI) : Trigger(botAI, "toc ue lance", 500) {}
     bool IsActive() override;
 };
 

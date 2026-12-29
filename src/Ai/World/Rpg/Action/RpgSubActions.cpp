@@ -84,9 +84,9 @@ void RpgHelper::setFacing(GuidPosition guidPosition)
 void RpgHelper::setDelay(bool waitForGroup)
 {
     if (!botAI->HasGameClientMaster() || (waitForGroup && botAI->GetGroupLeader() == bot && bot->GetGroup()))
-        botAI->SetNextCheckDelay(sPlayerbotAIConfig.rpgDelay);
+        botAI->SetNextCheckDelay(sPlayerbotAIConfig.RpgDelay);
     else
-        botAI->SetNextCheckDelay(sPlayerbotAIConfig.rpgDelay / 5);
+        botAI->SetNextCheckDelay(sPlayerbotAIConfig.RpgDelay / 5);
 }
 
 bool RpgSubAction::isPossible() { return rpg->guidP() && rpg->guidP().GetWorldObject(); }
@@ -447,8 +447,9 @@ bool RpgTradeUsefulAction::Execute(Event /*event*/)
                 // bot->Say("End trade with" + chat->FormatWorldobject(player), (bot->GetTeamId() == TEAM_ALLIANCE ?
                 // LANG_COMMON : LANG_ORCISH));
                 WorldPacket p;
-                uint32 status = TRADE_STATUS_TRADE_ACCEPT;
-                p << status;
+                // The core counts an accept only when it echoes the partner's current offer version.
+                uint32 const offerVersion = player->GetTradeData() ? player->GetTradeData()->GetServerStateIndex() : 0;
+                p << offerVersion;
                 bot->GetSession()->HandleAcceptTradeOpcode(p);
             }
         }
@@ -459,7 +460,7 @@ bool RpgTradeUsefulAction::Execute(Event /*event*/)
                          {{"%player", chat->FormatWorldobject(player)}}),
                      (bot->GetTeamId() == TEAM_ALLIANCE ? LANG_COMMON : LANG_ORCISH));
 
-        botAI->SetNextCheckDelay(sPlayerbotAIConfig.rpgDelay);
+        botAI->SetNextCheckDelay(sPlayerbotAIConfig.RpgDelay);
         return true;
     }
 

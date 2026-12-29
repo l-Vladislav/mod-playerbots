@@ -14,6 +14,7 @@
 #include "MechTriggers.h"
 #include "ObjectAccessor.h"
 #include "Playerbots.h"
+#include "ThreatHelpers.h"
 #include <algorithm>
 #include <cmath>
 #include <list>
@@ -102,7 +103,7 @@ namespace MechanarFlames
     bool HealerHoldsFire(Player* bot)
     {
         PlayerbotAI* botAI = GET_PLAYERBOT_AI(bot);
-        if (!botAI->IsHeal(bot))
+        if (!PlayerbotAI::IsHeal(bot))
             return false;
         if (bot->GetHealthPct() <= HEALER_FIRE_BAIL_PCT)
             return false;
@@ -260,7 +261,6 @@ namespace MechanarFlames
 
     Unit* GetSepethrea(Player* bot)
     {
-        PlayerbotAI* botAI = GET_PLAYERBOT_AI(bot);
-        return botAI->GetAiObjectContext()->GetValue<Unit*>("find target", "nethermancer sepethrea")->Get();
+        return FindThreatTarget(bot, "nethermancer sepethrea");
     }
 }
