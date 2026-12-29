@@ -15,13 +15,14 @@
 class MagtheridonEncounterTrigger : public Trigger
 {
 public:
-    MagtheridonEncounterTrigger(PlayerbotAI* botAI, std::string const name, int32 checkInterval = 1)
-        : Trigger(botAI, name, checkInterval) {}
+    MagtheridonEncounterTrigger(PlayerbotAI* botAI, std::string const& name)
+        : Trigger(botAI, name) {}
 
     bool IsActive() final
     {
-        return EncounterHelpers::IsEncounterInProgress(bot, MagHelpers::MAG_MAP_ID) &&
-            IsActiveInEncounter();
+        return EncounterHelpers::IsBossInProgress(
+            bot, MagHelpers::MAG_MAP_ID,
+            MagHelpers::Id(MagHelpers::MagBosses::DATA_MAGTHERIDON)) && IsActiveInEncounter();
     }
 
 protected:
@@ -31,10 +32,8 @@ protected:
 class MagtheridonNoEncounterInProgressTrigger : public Trigger
 {
 public:
-    // Throttled to once per second. This trigger is true for all trash and downtime and, being
-    // for between-encounter clean-up, has no real urgency to it.
     MagtheridonNoEncounterInProgressTrigger(PlayerbotAI* botAI)
-        : Trigger(botAI, "magtheridon no encounter in progress", 1000) {};
+        : Trigger(botAI, "magtheridon no encounter in progress", 1000) {}
     bool IsActive() override;
 };
 
@@ -58,21 +57,31 @@ protected:
     bool IsActiveInEncounter() override;
 };
 
-class MagtheridonPullingWestAndEastChannelersTrigger : public MagtheridonEncounterTrigger
+class MagtheridonHunterShouldMisdirectChannelersTrigger : public MagtheridonEncounterTrigger
 {
 public:
-    MagtheridonPullingWestAndEastChannelersTrigger(PlayerbotAI* botAI)
-        : MagtheridonEncounterTrigger(botAI, "magtheridon pulling west and east channelers") {}
+    MagtheridonHunterShouldMisdirectChannelersTrigger(PlayerbotAI* botAI)
+        : MagtheridonEncounterTrigger(botAI, "magtheridon hunter should misdirect channelers") {}
 
 protected:
     bool IsActiveInEncounter() override;
 };
 
-class MagtheridonDeterminingKillOrderTrigger : public MagtheridonEncounterTrigger
+class MagtheridonShouldFocusAttacksOnChannelersTrigger : public MagtheridonEncounterTrigger
 {
 public:
-    MagtheridonDeterminingKillOrderTrigger(PlayerbotAI* botAI)
-        : MagtheridonEncounterTrigger(botAI, "magtheridon determining kill order") {}
+    MagtheridonShouldFocusAttacksOnChannelersTrigger(PlayerbotAI* botAI)
+        : MagtheridonEncounterTrigger(botAI, "magtheridon should focus attacks on channelers") {}
+
+protected:
+    bool IsActiveInEncounter() override;
+};
+
+class MagtheridonDpsHoldIsActiveTrigger : public MagtheridonEncounterTrigger
+{
+public:
+    MagtheridonDpsHoldIsActiveTrigger(PlayerbotAI* botAI)
+        : MagtheridonEncounterTrigger(botAI, "magtheridon dps hold is active") {}
 
 protected:
     bool IsActiveInEncounter() override;
@@ -98,20 +107,21 @@ protected:
     bool IsActiveInEncounter() override;
 };
 
-class MagtheridonShouldSpreadRangedTrigger : public MagtheridonEncounterTrigger
+class MagtheridonRangedShouldSpreadTrigger : public MagtheridonEncounterTrigger
 {
 public:
-    MagtheridonShouldSpreadRangedTrigger(PlayerbotAI* botAI)
-        : MagtheridonEncounterTrigger(botAI, "magtheridon should spread ranged") {}
+    MagtheridonRangedShouldSpreadTrigger(PlayerbotAI* botAI)
+        : MagtheridonEncounterTrigger(botAI, "magtheridon ranged should spread") {}
 
 protected:
     bool IsActiveInEncounter() override;
 };
+
 class MagtheridonStandingInDebrisTrigger : public MagtheridonEncounterTrigger
 {
 public:
     MagtheridonStandingInDebrisTrigger(PlayerbotAI* botAI)
-        : MagtheridonEncounterTrigger(botAI, "magtheridon standing in debris") {};
+        : MagtheridonEncounterTrigger(botAI, "magtheridon standing in debris") {}
 
 protected:
     bool IsActiveInEncounter() override;

@@ -78,25 +78,25 @@ inline bool RsCastClassTaunt(PlayerbotAI* botAI, Player* bot, Unit* target)
     {
         case CLASS_PALADIN:
             if (threatReset)
-                bot->RemoveSpellCooldown(RS_SPELL_TAUNT_PALADIN, true);
+                bot->GetSpellHistory()->ResetCooldown(RS_SPELL_TAUNT_PALADIN, true);
             if (botAI->CastSpell("hand of reckoning", target))
                 return true;
             break;
         case CLASS_DEATH_KNIGHT:
             if (threatReset)
-                bot->RemoveSpellCooldown(RS_SPELL_TAUNT_DK, true);
+                bot->GetSpellHistory()->ResetCooldown(RS_SPELL_TAUNT_DK, true);
             if (botAI->CastSpell("dark command", target))
                 return true;
             break;
         case CLASS_DRUID:
             if (threatReset)
-                bot->RemoveSpellCooldown(RS_SPELL_TAUNT_DRUID, true);
+                bot->GetSpellHistory()->ResetCooldown(RS_SPELL_TAUNT_DRUID, true);
             if (botAI->CastSpell("growl", target))
                 return true;
             break;
         case CLASS_WARRIOR:
             if (threatReset)
-                bot->RemoveSpellCooldown(RS_SPELL_TAUNT_WARRIOR, true);
+                bot->GetSpellHistory()->ResetCooldown(RS_SPELL_TAUNT_WARRIOR, true);
             if (botAI->CastSpell("taunt", target))
                 return true;
             break;
@@ -631,7 +631,7 @@ inline bool RsHalionCombustionNotClear(Player* bot)
 
 inline bool RsHalionIsCombustionDispeller(PlayerbotAI* botAI)
 {
-    return botAI->IsHeal(botAI->GetBot()) && RsHalionCombustionNotClear(botAI->GetBot());
+    return PlayerbotAI::IsHeal(botAI->GetBot()) && RsHalionCombustionNotClear(botAI->GetBot());
 }
 
 inline constexpr float RS_HALION_CONSUMPTION_OUT_DIST = 46.0f;

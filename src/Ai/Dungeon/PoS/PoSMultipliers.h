@@ -11,18 +11,8 @@
 
 class IckAndKrickMultiplier : public Multiplier
 {
-    public:
-    IckAndKrickMultiplier(PlayerbotAI* ai) : Multiplier(ai, "ick and krick") {}
-
-    public:
-        float GetValue(Action* action) override;
-};
-
-class GarfrostMultiplier : public Multiplier
-{
 public:
-    GarfrostMultiplier(PlayerbotAI* ai) : Multiplier(ai, "garfrost") { }
-
+    IckAndKrickMultiplier(PlayerbotAI* botAI) : Multiplier(botAI, "ick and krick") {}
     float GetValue(Action* action) override;
 };
 

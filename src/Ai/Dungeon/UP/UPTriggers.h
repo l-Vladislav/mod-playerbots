@@ -8,8 +8,6 @@
 #define PLAYERBOTS_UPTRIGGERS_H
 
 #include "DungeonStrategyUtils.h"
-#include "GenericTriggers.h"
-#include "PlayerbotAIConfig.h"
 #include "Trigger.h"
 
 enum UtgardePinnacleIDs
@@ -31,26 +29,24 @@ enum UtgardePinnacleIDs
 #define SPELL_SKADI_WHIRLWIND       DUNGEON_MODE(bot, SPELL_SKADI_WHIRLWIND_N, SPELL_SKADI_WHIRLWIND_H)
 #define SPELL_BANE                  DUNGEON_MODE(bot, SPELL_BANE_N, SPELL_BANE_H)
 
-// const float SKADI_BREATH_CENTRELINE = -512.46875f;
-
 class SkadiFreezingCloudTrigger : public Trigger
 {
 public:
-    SkadiFreezingCloudTrigger(PlayerbotAI* ai) : Trigger(ai, "skadi freezing cloud") {}
+    SkadiFreezingCloudTrigger(PlayerbotAI* botAI) : Trigger(botAI, "skadi freezing cloud") {}
     bool IsActive() override;
 };
 
 class SkadiWhirlwindTrigger : public Trigger
 {
 public:
-    SkadiWhirlwindTrigger(PlayerbotAI* ai) : Trigger(ai, "skadi whirlwind") {}
+    SkadiWhirlwindTrigger(PlayerbotAI* botAI) : Trigger(botAI, "skadi whirlwind") {}
     bool IsActive() override;
 };
 
 class YmironBaneTrigger : public Trigger
 {
 public:
-    YmironBaneTrigger(PlayerbotAI* ai) : Trigger(ai, "ymiron bane") {}
+    YmironBaneTrigger(PlayerbotAI* botAI) : Trigger(botAI, "ymiron bane") {}
     bool IsActive() override;
 };
 

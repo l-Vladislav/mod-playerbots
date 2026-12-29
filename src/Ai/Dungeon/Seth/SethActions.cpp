@@ -8,6 +8,7 @@
 #include "EncounterHelpers.h"
 #include "Playerbots.h"
 #include "SethShared.h"
+#include "ThreatHelpers.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -15,7 +16,7 @@
 using namespace SethShared;
 using namespace EncounterHelpers;
 
-bool TimeLostControllerMarkCharmingTotemWithSkullAction::Execute(Event /*event*/)
+bool TimeLostControllerMarkCharmingTotemAction::Execute(Event /*event*/)
 {
     constexpr float searchRadius = 40.0f;
     Unit* totem = bot->FindNearestCreature(Id(SethNpcs::NPC_CHARMING_TOTEM), searchRadius);
@@ -28,7 +29,7 @@ bool SethekkProphetSetTremorTotemAction::Execute(Event /*event*/)
         botAI->CastSpell(Id(SethSpells::SPELL_TREMOR_TOTEM), bot);
 }
 
-bool DarkweaverSythMarkElementalsWithSkullAction::Execute(Event /*event*/)
+bool DarkweaverSythMarkElementalsAction::Execute(Event /*event*/)
 {
     static constexpr std::array elementals = {
         "syth frost elemental",
@@ -39,7 +40,7 @@ bool DarkweaverSythMarkElementalsWithSkullAction::Execute(Event /*event*/)
 
     for (auto const& name : elementals)
     {
-        if (Unit* elemental = AI_VALUE2(Unit*, "find target", name))
+        if (Unit* elemental = FindThreatTarget(bot, name))
             return MarkTargetWithSkull(bot, elemental);
     }
 
@@ -48,7 +49,7 @@ bool DarkweaverSythMarkElementalsWithSkullAction::Execute(Event /*event*/)
 
 bool AnzuAlternateMarksOnBossAction::Execute(Event /*event*/)
 {
-    Unit* anzu = AI_VALUE2(Unit*, "find target", "anzu");
+    Unit* anzu = FindThreatTarget(bot, "anzu");
     if (!anzu)
         return false;
 
@@ -90,9 +91,9 @@ bool AnzuCastHealOverTimeSpellOnBirdSpiritAction::Execute(Event /*event*/)
     return botAI->CastSpell(Id(SethSpells::SPELL_REJUVENATION_RANK_1), targetSpirit);
 }
 
-bool TalonKingIkissTankMoveBossToPillarPositionAction::Execute(Event /*event*/)
+bool TalonKingIkissPositionTankNearPillarAction::Execute(Event /*event*/)
 {
-    Unit* ikiss = AI_VALUE2(Unit*, "find target", "talon king ikiss");
+    Unit* ikiss = FindThreatTarget(bot, "talon king ikiss");
     if (!ikiss)
         return false;
 
@@ -122,9 +123,9 @@ bool TalonKingIkissTankMoveBossToPillarPositionAction::Execute(Event /*event*/)
         false, false, MovementPriority::MOVEMENT_COMBAT, true, backwards);
 }
 
-bool TalonKingIkissRangedStayNearVictimOfBossAction::Execute(Event /*event*/)
+bool TalonKingIkissRangedMoveNearTankAction::Execute(Event /*event*/)
 {
-    Unit* ikiss = AI_VALUE2(Unit*, "find target", "talon king ikiss");
+    Unit* ikiss = FindThreatTarget(bot, "talon king ikiss");
     if (!ikiss || !ikiss->GetVictim())
         return false;
 
@@ -160,13 +161,17 @@ bool TalonKingIkissLosArcaneExplosionAction::Execute(Event /*event*/)
 bool TalonKingIkissLosArcaneExplosionAction::MoveToPillar(
     Position const& pillarCenter, float botAngle, float distToPillar)
 {
-    constexpr float minRadius = 10.0f;
-    constexpr float maxRadius = 13.0f;
+    constexpr float minAcceptableRadius = 10.0f;
+    constexpr float maxAcceptableRadius = 13.0f;
 
-    if (distToPillar >= minRadius && distToPillar <= maxRadius)
+    if (distToPillar >= minAcceptableRadius && distToPillar <= maxAcceptableRadius)
         return false;
 
-    float const targetRadius = distToPillar < minRadius ? 11.0f : 12.0f;
+    constexpr float minDesiredRadius = 11.0f;
+    constexpr float maxDesiredRadius = 12.0f;
+
+    float const targetRadius = distToPillar < minAcceptableRadius ?
+        minDesiredRadius : maxDesiredRadius;
     float const moveX = pillarCenter.GetPositionX() + targetRadius * cos(botAngle);
     float const moveY = pillarCenter.GetPositionY() + targetRadius * sin(botAngle);
 
@@ -179,7 +184,7 @@ bool TalonKingIkissLosArcaneExplosionAction::MoveToPillar(
 bool TalonKingIkissLosArcaneExplosionAction::MoveAroundPillar(
     Position const& pillarCenter, float distToPillar)
 {
-    Unit* ikiss = AI_VALUE2(Unit*, "find target", "talon king ikiss");
+    Unit* ikiss = FindThreatTarget(bot, "talon king ikiss");
     if (!ikiss)
         return false;
 
@@ -207,9 +212,9 @@ bool TalonKingIkissLosArcaneExplosionAction::MoveAroundPillar(
         false, false, MovementPriority::MOVEMENT_FORCED, true, false);
 }
 
-bool TalonKingIkissMoveToWithinLosAction::Execute(Event /*event*/)
+bool TalonKingIkissMoveWithinLosAction::Execute(Event /*event*/)
 {
-    Unit* ikiss = AI_VALUE2(Unit*, "find target", "talon king ikiss");
+    Unit* ikiss = FindThreatTarget(bot, "talon king ikiss");
     if (!ikiss)
         return false;
 
