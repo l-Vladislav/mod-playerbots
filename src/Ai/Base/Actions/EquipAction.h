@@ -36,6 +36,9 @@ public:
     explicit EquipUpgradesPacketAction(PlayerbotAI* botAI, std::string const name = "equip upgrades packet action") : EquipAction(botAI, name) {}
 
     bool Execute(Event event) override;
+
+private:
+    bool IsAutoEquipAllowed();
 };
 
 class EquipUpgradeAction : public EquipAction

@@ -178,6 +178,9 @@ namespace ai::buff
 
         if (SpellInfo const* info = sSpellMgr->GetSpellInfo(spellId))
         {
+            if (bot->CanNoReagentCast(info))
+                return true;
+
             for (int i = 0; i < MAX_SPELL_REAGENTS; ++i)
             {
                 if (info->Reagent[i] > 0)

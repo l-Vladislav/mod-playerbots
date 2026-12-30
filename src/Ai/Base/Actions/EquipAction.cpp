@@ -369,6 +369,17 @@ ItemIds EquipAction::SelectInventoryItemsToEquip()
     return items;
 }
 
+// Characters of the master's own account change gear by themselves only if the owner allows it (mod-companions).
+bool EquipUpgradesPacketAction::IsAutoEquipAllowed()
+{
+    Player* master = GetMaster();
+    if (!master || master == bot || !master->GetSession() ||
+        master->GetSession()->GetAccountId() != bot->GetSession()->GetAccountId())
+        return true;
+
+    return bot->GetPlayerSetting("mod-companions", 0).IsEnabled();
+}
+
 bool EquipUpgradesPacketAction::Execute(Event event)
 {
     if (!sPlayerbotAIConfig.AutoEquipUpgradeLoot && !sRandomPlayerbotMgr.IsRandomBot(bot))
@@ -407,6 +418,13 @@ bool EquipUpgradesPacketAction::Execute(Event event)
     }
 
     ItemIds items = SelectInventoryItemsToEquip();
+    if (!IsAutoEquipAllowed())
+        std::erase_if(items, [](uint32 itemId)
+        {
+            ItemTemplate const* proto = sObjectMgr->GetItemTemplate(itemId);
+            return !proto || proto->InventoryType != INVTYPE_AMMO;
+        });
+
     EquipItems(items);
     return true;
 }
